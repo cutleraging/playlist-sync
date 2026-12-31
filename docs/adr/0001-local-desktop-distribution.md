@@ -1,0 +1,3 @@
+# Deliver playlist sync as a local desktop app, starting on Mac
+
+The first shareable version will be an installable Mac desktop app with an HTML-based interface and local music storage. The user chose on-demand runs for a small group, editable public playlists, and a no-terminal setup; a hosted web app would add a server and put downloads on the wrong machine. Mac comes first so the existing Mac-compatible downloader can be reused while the user workflow is proven. Windows support and its required downloader port are deferred. The first release may be unsigned and updated by replacement installers.

@@ -1,0 +1,32 @@
+name: Windows tester package
+
+# Manual only. Adding this file does not run a build or publish a release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Stage checksum-verified Windows tools
+        shell: pwsh
+        run: ./app/windows/build-runtime.ps1 -OutputDirectory "$env:RUNNER_TEMP/playlist-sync-runtime" -AllowDownloads
+      - name: Build and run offline package checks
+        shell: pwsh
+        run: ./build-windows-app.ps1 -RuntimeDirectory "$env:RUNNER_TEMP/playlist-sync-runtime" -InstallDependencies -AllowToolExecution
+      - name: Retain tester ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Playlist-Sync-Windows-x64
+          path: build/windows/Playlist Sync Windows x64.zip
+          if-no-files-found: error
+          retention-days: 14

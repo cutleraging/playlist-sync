@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://open.spotify.com/track/1111111111111111111111",
+    "name": "Normal Track",
+    "artists": [{"name": "Artist One"}, {"name": "Feature Artist"}],
+    "album_name": "Test Album",
+    "duration": 180,
+    "isrc": "TST000000001",
+    "download_url": "https://www.youtube.com/watch?v=dQw4w9XcQ1A",
+    "candidate_title": "Normal Track",
+    "candidate_artist": "Artist One",
+    "candidate_duration_seconds": 180
+  },
+  {
+    "url": "https://open.spotify.com/track/1111111111111111111111",
+    "name": "Normal Track",
+    "artists": [{"name": "Artist One"}],
+    "duration": 180
+  },
+  {
+    "url": "https://open.spotify.com/track/2222222222222222222222",
+    "name": "Live Song",
+    "artists": [{"name": "Artist Two"}],
+    "album_name": "Test Album",
+    "duration": 200,
+    "download_url": "https://www.youtube.com/watch?v=J---aiyznGQ",
+    "candidate_title": "Live Song (Karaoke Version)",
+    "candidate_artist": "Artist Two",
+    "candidate_duration_seconds": 200
+  },
+  {
+    "url": "https://open.spotify.com/track/3333333333333333333333",
+    "name": "Local Track",
+    "artists": [{"name": "Local Artist"}],
+    "duration": 120,
+    "is_local": true
+  },
+  {
+    "url": "https://open.spotify.com/track/4444444444444444444444",
+    "name": "Podcast Episode",
+    "artists": [{"name": "Podcast Host"}],
+    "duration": 600,
+    "type": "episode"
+  },
+  {
+    "url": "https://open.spotify.com/track/5555555555555555555555",
+    "name": "Unavailable Track",
+    "artists": [{"name": "Unavailable Artist"}],
+    "available": false,
+    "duration": 210
+  }
+]

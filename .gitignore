@@ -1,0 +1,43 @@
+# Local media library and per-user sync state
+/playlists/
+/logs/
+/.playlist-archives/
+/.migration-backups/
+/playlists.tsv
+/playlists.tsv.bak
+/Archive.zip
+/code/archive/Archive.zip
+
+# Rekordbox exports and reconciliation reports contain a personal music library.
+/rekordbox/source/
+/rekordbox/exports/
+/rekordbox/reports/
+/rekordbox/metadata-cleanup/
+/rekordbox/organization-manifest.tsv
+
+# macOS filesystem metadata and local build outputs
+.DS_Store
+._*
+/build/
+/dist/
+**/.build/
+*.bak
+__pycache__/
+*.py[cod]
+
+# Local working data, personal snapshots and separate public checkout
+/.scratch/
+/remakes/
+/public/
+/code/archive/
+/.agents/
+/.env*
+*.log
+*.cookies
+*.pem
+*.key
+*.zip
+*.m4a
+*.mp3
+*.flac
+*.wav

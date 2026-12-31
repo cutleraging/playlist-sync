@@ -1,0 +1,12 @@
+# Build only inside the Windows build venv; standard CPython 3.12/3.13 x64.
+pyinstaller==6.11.1
+pywebview==5.4
+yt-dlp==2026.8.19
+yt-dlp-ejs==0.8.0
+mutagen==1.48.1
+certifi==2026.7.22
+requests==2.34.2
+urllib3==2.7.0
+websockets==17.0.1
+spotapi[pymongo,redis,websocket]==1.2.8
+ytmusicapi==1.12.1

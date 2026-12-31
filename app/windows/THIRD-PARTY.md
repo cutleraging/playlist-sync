@@ -1,0 +1,11 @@
+# Windows runtime notices and source locations
+
+The package includes Python and installed Python libraries with their package metadata and bundled license files. `build-requirements.txt` identifies the exact resolved versions. Python is distributed under the Python Software Foundation license; pywebview under BSD-3-Clause; pythonnet under MIT; PyInstaller under GPL with its bootloader exception; yt-dlp under the Unlicense (some bundled libraries carry their own terms); Mutagen under GPL; Requests under Apache-2.0; certifi's certificate bundle under MPL-2.0. Consult the included distribution metadata for each component's full terms.
+
+FFmpeg binaries come from Gyan's pinned 9.0.2 essentials build. This is a GPLv3 build, with additional libraries; preserve its complete `FFmpeg-LICENSE.txt`, `FFmpeg-README.txt`, and `ffmpeg-doc` directory under `_internal/runtime`. The supplier documents the build configuration and libraries at https://www.gyan.dev/ffmpeg/builds/. FFmpeg source is at https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz and https://github.com/FFmpeg/FFmpeg. Before distributing the binary bundle to anyone, including testers, prepare the applicable corresponding-source and notice materials for the exact FFmpeg build and its libraries and other GPL dependencies such as Mutagen. Current scripts preserve notices and upstream source links but do not assemble a complete corresponding-source distribution/offer. No distribution has occurred. See PREREQUISITES.md for the remaining handoff step.
+
+QuickJS-NG 0.17.0 uses the MIT license, included as `QuickJS-LICENSE.txt`. Source: https://github.com/quickjs-ng/quickjs/tree/v0.17.0. `runtime-lock.json` records exact download URLs, SHA-256 hashes, and upstream checksum locations for both native tools.
+
+WebView2 and .NET are Microsoft components supplied separately by the user's Windows installation. They are not included in this ZIP or installed automatically by Playlist Sync.
+
+Spotify catalog reads use SpotAPI 1.2.8 (GPL-3.0; source: https://pypi.org/project/spotapi/1.2.8/). YouTube Music matching uses ytmusicapi 1.12.1 (MIT; source: https://github.com/sigma67/ytmusicapi). The package includes their dependency metadata and licenses; preserve corresponding-source obligations for GPL dependencies when distributing.
