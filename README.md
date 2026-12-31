@@ -2,13 +2,22 @@
 
 Keep a local music library in sync with playlists from SoundCloud, YouTube, YouTube Music and public Spotify playlists. Review uncertain matches and inspect loudness, peak levels and potential audio problems. Use the app only for material you have permission to download and process.
 
-## Desktop beta 0.7.8
+## Download Playlist Sync 0.7.8 beta
+
+| System | Download | After downloading |
+| --- | --- | --- |
+| macOS 12 or later, Apple silicon or Intel | [Download for Mac](https://github.com/cutleraging/playlist-sync/releases/download/v0.7.8-beta/Playlist-Sync-0.7.8-macOS.zip) | Unzip and drag Playlist Sync.app to Applications. |
+| Windows 10 or 11, x64 | [Download for Windows](https://github.com/cutleraging/playlist-sync/releases/download/v0.7.8-beta/Playlist-Sync-0.7.8-Windows-x64.zip) | Choose **Extract All**, then open Playlist Sync.exe inside the extracted folder. Keep the whole folder together. |
+
+**Back up your library before opening the app.** The Mac app can start syncing on launch. Filename cleanup can change paths used by DJ software. Try an empty folder first.
+
+The Mac app is ad hoc signed and has no Apple notarization. The Windows build is unsigned. Your system may warn you or block launch. See the [installation guide and checksums](docs/releases/0.7.8.md) and the [GitHub release](https://github.com/cutleraging/playlist-sync/releases/tag/v0.7.8-beta).
+
+## Using Playlist Sync
 
 - **[macOS 12 and later](app/README.md)** supports Apple silicon and Intel. Add up to 50 playlist links per folder. The app queues a sync on launch and when you save a playlist. You can prioritize songs or scan an existing folder without editing its audio.
 - **[Windows x64](app/windows/README.md)** uses WebView2 and a separate Windows worker. This host uses manual sync and its own review interface. See the [Windows tester guide](app/windows/TESTING.md).
 - **[Command line](code/README.md)** uses Bash on macOS. Copy `playlists.example.tsv` to `playlists.tsv` and replace the example with your own links. The desktop app manages a separate configuration.
-
-Start with an empty test folder. Back up existing music before trying the beta. Filename cleanup can change paths used by DJ software. The Mac build uses ad hoc signing and lacks Developer ID notarization. The Windows build is unsigned.
 
 ### Audio and storage
 
@@ -20,7 +29,7 @@ The Mac app reads public Spotify metadata and checks YouTube Music candidates. A
 
 ## Source tree and local files
 
-The repository includes source, tests and packaging scripts. Personal playlists, media, account data, run logs, exports, retired scripts and build outputs stay local.
+The repository includes source, tests and packaging scripts. Personal playlists, media, account data, run logs, exports, retired scripts and local builds are excluded from Git. Download packaged builds from GitHub Releases.
 
 | Path | Purpose |
 | --- | --- |
@@ -118,3 +127,7 @@ Files beginning with `._` and `.DS_Store` are macOS metadata, not additional aud
 on 2026-08-04; six unique tracks were added and 109 alternate encodes were
 preserved in `.migration-backups/20260804-karaoke-merge/`. Migration backups
 are excluded from normal synchronization and metadata normalization.
+
+## License
+
+Playlist Sync 0.7.8 is available under the [GNU General Public License, version 3](LICENSE), without warranty. Third-party components retain their own licenses. The [source bundle](https://github.com/cutleraging/playlist-sync/releases/download/v0.7.8-beta/Playlist-Sync-0.7.8-sources.zip) includes application code, dependency sources and build instructions.
