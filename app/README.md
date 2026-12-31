@@ -1,6 +1,9 @@
 # Playlist Sync for macOS
 
-Version 0.7.7 adds automatic background sync, song priorities, and visual audio QC.
+Version 0.7.8 (build 23) saves new tracks as AAC-LC in M4A. After successful processing, it saves the finished track and quality report without a separate original. Older backups remain available. The default loudness target is now −10 LUFS. On upgrade, a previous −16 LUFS setting can change to −10 LUFS. Check Download settings before using this beta with a live library.
+
+**First launch can start a sync automatically.** Back up existing music and settings before upgrading. Use an isolated test profile for a trial. Filename cleanup can rename older files and break paths in DJ software.
+
 Use **Add playlist**, or **Edit** on an existing playlist, and paste one
 playlist link per line. Choose one folder name for all of them. You can mix
 Spotify, SoundCloud, YouTube, and YouTube Music links (up to 50 per folder).
@@ -28,7 +31,7 @@ Some playlists include recordings blocked by the source. Choose **Fix** beside a
 
 Downloaded status requires a matching local file. An old archive entry without an identifiable file is **Unverified**; open that song's details to decide whether to download it again. Audio found in another playlist can be reused during a download job. Downloaded replacements are labelled. Source services can omit deleted/private items or metadata; the app shows placeholders when supplied and retains the previous list if a check is incomplete. Songs removed from a source playlist remain under **No longer in source playlist**, and their files are kept. Issue counts are separate from downloaded/missing/unverified totals.
 
-Version 0.6.0 uses the playlist-card interface on macOS. Windows keeps its existing playlist/review interface until its host supports the new inventory actions.
+The Mac app uses playlist cards. Windows keeps its existing playlist/review interface until its host supports the new inventory actions.
 
 The app does not need a separate installation step, and the ZIP includes its runtime tools. Developer ID signing and notarization are still needed for a smoother release outside the small tester group.
 

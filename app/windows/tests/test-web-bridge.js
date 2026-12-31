@@ -12,7 +12,8 @@ class Element {
     this.dataset = {};
     this.style = {};
     this.textContent = "";
-    this.classList = { add() {}, remove() {} };
+    const classes = new Set();
+    this.classList = { add: name => classes.add(name), remove: name => classes.delete(name), contains: name => classes.has(name) };
   }
   append(...children) { this.children.push(...children); }
   prepend(...children) { this.children.unshift(...children); }
@@ -49,6 +50,7 @@ function load(platform) {
   if (platform === "Mac") window.webkit = { messageHandlers: { bridge: { postMessage: (message) => calls.push(message) } } };
   const context = vm.createContext({ window, URL, setTimeout, clearTimeout, document: {
     documentElement: new Element("html"),
+    addEventListener() {},
     getElementById(id) { if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id); },
     createElement(tag) { return new Element(tag); },
     createTextNode(value) { const element = new Element(); element.textContent = value; return element; },

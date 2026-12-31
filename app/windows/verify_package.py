@@ -73,6 +73,24 @@ def inspect(directory: Path, run_tools: bool = False) -> dict:
             stream = json.loads(probe.stdout)["streams"][0]
             if stream["codec_name"] != "aac" or stream.get("profile") != "LC":
                 raise RuntimeError("Packaged FFmpeg did not produce AAC-LC.")
+            # Exercise the frozen worker and its nested PCM process, not just
+            # the codec. The only input is the generated tone above.
+            before = hashlib.sha256(output.read_bytes()).digest()
+            job = Path(temporary) / "job.json"
+            job.write_text(json.dumps(dict(mode="audioQC", library=temporary,
+                state=str(Path(temporary) / "state"), stop=str(Path(temporary) / "stop"),
+                playlists=[], qc=dict(operation="scanFolder"))), encoding="utf-8")
+            scan = subprocess.run([str(executables[1]), "--audio-qc", "--job", str(job)],
+                env=dict(os.environ, FFMPEG_LOCATION=str(executables[2].parent)),
+                capture_output=True, encoding="utf-8", timeout=90, check=True)
+            events = [json.loads(line.split("\t", 1)[1]) for line in scan.stdout.splitlines()
+                      if line.startswith("APP_EVENT\t")]
+            entries = [item for event in events if event.get("event") == "audioQC"
+                       for item in event.get("report", {}).get("entries", [])]
+            if (len(entries) != 1 or entries[0].get("outputStatus") != "scanned"
+                    or hashlib.sha256(output.read_bytes()).digest() != before):
+                raise RuntimeError("Packaged audio QC did not scan the AAC fixture read-only.")
+            report["audio_qc"] = "passed on Windows"
             lossless = Path(temporary) / "probe.flac"
             subprocess.run([str(executables[2]), "-v", "error", "-f", "lavfi", "-i",
                             "sine=frequency=440:duration=0.1", "-c:a", "flac", "-sample_fmt", "s32",

@@ -26,7 +26,14 @@ def main() -> int:
         return normalize_track_metadata.main(sys.argv[3:])
     if mode == "--audio-qc":
         import playlist_library
-        return playlist_library.main(sys.argv[2:])
+        # The shared library CLI parses sys.argv directly. Remove our dispatch
+        # flag for this invocation only, preserving --job and its path.
+        original = sys.argv
+        try:
+            sys.argv = [original[0], *original[2:]]
+            return playlist_library.main()
+        finally:
+            sys.argv = original
     if mode == "--audio-qc-scan":
         from audio_qc import scan_worker
         return scan_worker()

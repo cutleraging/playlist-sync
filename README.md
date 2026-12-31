@@ -1,20 +1,26 @@
-# youtube-dl_sync
+# Playlist Sync
 
-This repository synchronizes configured SoundCloud and YouTube Music playlists into genre folders under `playlists/`, and supports Spotify playlists through metadata-only, review-gated source mappings. `code/sync_v4.sh` is the current entry point; `code/sync_v3.sh` is retained for compatibility.
+Keep a local music library in sync with playlists from SoundCloud, YouTube, YouTube Music and public Spotify playlists. Review uncertain matches and inspect loudness, peak levels and potential audio problems. Use the app only for material you have permission to download and process.
 
-## macOS desktop app
+## Desktop beta 0.7.8
 
-`app/` contains a Mac-first desktop interface for Spotify, SoundCloud, YouTube, and YouTube Music playlists. Version 0.6.0 uses expandable playlist cards with complete cached song lists, read-only **Check for updates**, per-song and bulk downloads, inline issue/replacement review, and per-playlist **Open in Finder**. It saves settings per user and requires explicit approval before downloading a replacement. Optional account login supports playlists accessible to your session. Public Spotify playlists are supported in the desktop app: paste their links and sync to resolve reliable YouTube Music matches internally. Missing or uncertain matches appear as issues. The legacy command-line Spotify workflow retains manual review.
+- **[macOS 12 and later](app/README.md)** supports Apple silicon and Intel. Add up to 50 playlist links per folder. The app queues a sync on launch and when you save a playlist. You can prioritize songs or scan an existing folder without editing its audio.
+- **[Windows x64](app/windows/README.md)** uses WebView2 and a separate Windows worker. This host uses manual sync and its own review interface. See the [Windows tester guide](app/windows/TESTING.md).
+- **[Command line](code/README.md)** uses Bash on macOS. Copy `playlists.example.tsv` to `playlists.tsv` and replace the example with your own links. The desktop app manages a separate configuration.
 
-To build a shareable beta ZIP on a Mac, see [the app guide](app/README.md). The package builder bundles the downloader runtime so testers do not need to install command-line tools. The beta uses ad-hoc signing and is not Developer ID-signed or notarized; testers may need macOS's Control-click → Open action.
+Start with an empty test folder. Back up existing music before trying the beta. Filename cleanup can change paths used by DJ software. The Mac build uses ad hoc signing and lacks Developer ID notarization. The Windows build is unsigned.
 
-New desktop downloads use EQ-off, constant-gain loudness matching with peak headroom; dynamic tracks can remain quieter. Stored Audio QC reports and explicit clipping/click repair previews are available from the app. Processed songs are saved as **24-bit lossless FLAC** at the source sample rate and channel count. The best available native download is retained as an original backup. Lossless export avoids an additional lossy encode; it cannot restore missing source detail. Existing tracks are not converted. See the app guide for processing and storage details.
+### Audio and storage
 
-## Windows desktop app
+New desktop tracks use AAC-LC in M4A, with a 256 kbps encoding target. Compatible AAC streams can be copied when no adjustment is needed. The default gain adjustment targets −10 LUFS and limits true peak to −2 dBTP. A track can finish quieter to respect the peak ceiling. Re-encoding can lose detail. A successful job keeps the completed file and its quality report without retaining a separate copy of the input. Older backups remain accessible. Existing tracks are not bulk converted.
 
-The Windows implementation reuses the desktop interface and Python media helpers through a WebView2 host and a Bash-free runner. The x64 tester ZIP passed offline package probes and GUI rendering under Windows 11 ARM64 emulation on 2026-10-17. Bounded public YouTube QA exercised native Unicode folder selection, download, safe stop and repeat skipping; broader service/account and native Intel/AMD testing remain pending. See [Windows build instructions and verification status](app/windows/README.md) and [the Windows tester guide](app/windows/TESTING.md). A manual Windows Actions workflow is included and has not been dispatched.
+### Playlist matching
 
-## Layout
+The Mac app reads public Spotify metadata and checks YouTube Music candidates. Ambiguous matches need review. Replacement downloads require approval in the app. The shell Spotify workflow requires explicit approval of each mapping. Service access and format availability vary.
+
+## Source tree and local files
+
+The repository includes source, tests and packaging scripts. Personal playlists, media, account data, run logs, exports, retired scripts and build outputs stay local.
 
 | Path | Purpose |
 | --- | --- |
@@ -28,22 +34,19 @@ The Windows implementation reuses the desktop interface and Python media helpers
 | `code/find_spotify_matches.sh` / `download_spotify_matches.sh` | Discover and download explicitly approved Spotify mappings. |
 | `code/find_drm_replacements.sh` / `download_drm_replacements.sh` | Discover and download reviewed YouTube replacements for SoundCloud DRM failures. |
 | `code/find_youtube_replacements.sh` / `download_youtube_replacements.sh` | Discover and download reviewed SoundCloud/Bandcamp replacements for unavailable YouTube tracks. |
-| `code/archive/` | Retired scripts; local data snapshots are excluded from Git. |
 | `logs/archive.txt` | One de-duplicated global yt-dlp download archive. |
 | `.playlist-archives/` | Per-service/per-playlist archives used to avoid concurrent write races. |
-| `logs/` | Cumulative logs, run-specific records, and metadata-normalization reports; see `logs/README.md`. |
-| `rekordbox/` | Preserved XML source, import-ready organized export, reconciliation reports, and Rekordbox tools. |
-| `.migration-backups/` | Reversible media migrations, including the 2026-08-04 Karaoke merge manifest. |
+| `logs/` | Cumulative logs, run-specific records, and metadata-normalization reports. |
+| `rekordbox/` | Rekordbox reconciliation tools. Supply your own XML exports locally. |
 | `playlists/<genre>/` | Downloaded `.m4a` files, WAV files, and thumbnails. |
 | `logs/youtube_cookies.txt` | Optional Netscape-format cookies; keep private and never commit. |
-| `AGENTS.md` | Contributor and maintenance rules. |
 
 ## Running
 
 Validate before downloading:
 
 ```sh
-bash -n code/sync_v4.sh code/sync_v3.sh code/retry_geo_restricted.sh code/find_drm_replacements.sh code/download_drm_replacements.sh code/find_youtube_replacements.sh code/download_youtube_replacements.sh code/find_spotify_matches.sh code/download_spotify_matches.sh
+for script in code/*.sh; do bash -n "$script" || exit 1; done
 python3 -B -c 'compile(open("code/normalize_track_metadata.py", encoding="utf-8").read(), "normalize_track_metadata.py", "exec")'
 python3 -B -c 'compile(open("code/drm_replacements.py", encoding="utf-8").read(), "drm_replacements.py", "exec")'
 python3 -B -c 'compile(open("code/youtube_replacements.py", encoding="utf-8").read(), "youtube_replacements.py", "exec")'

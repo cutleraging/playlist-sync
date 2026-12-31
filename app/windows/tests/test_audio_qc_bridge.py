@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -18,6 +19,22 @@ class InlineThread:
 
 
 class AudioQCBridgeTests(unittest.TestCase):
+    def test_worker_dispatches_real_qc_job(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            library = root / "Empty Café"
+            library.mkdir()
+            job = root / "job.json"
+            job.write_text(json.dumps(dict(mode="audioQC", library=str(library),
+                state=str(root / "state"), stop=str(root / "stop"), playlists=[],
+                qc=dict(operation="scanFolder"))), encoding="utf-8")
+            result = subprocess.run([sys.executable, "-B", str(ROOT / "app/windows/worker.py"),
+                "--audio-qc", "--job", str(job)], capture_output=True, encoding="utf-8", timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            event = json.loads(result.stdout.split("APP_EVENT\t", 1)[1])
+            self.assertEqual((event["event"], event["operation"]), ("audioQC", "scanFolder"))
+            self.assertEqual(event["report"]["entries"], [])
+
     def test_qc_uses_separate_job_without_authentication_or_download_counters(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);support=root/'support';support.mkdir()

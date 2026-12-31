@@ -35,14 +35,10 @@ An optional first argument selects a different `app.js`, which allows an A/B
 comparison without changing the working source:
 
 ```sh
-/private/tmp/playlist-sync-webkit-bench .scratch/app-performance/baseline-app.js
+/private/tmp/playlist-sync-webkit-bench /path/to/baseline-app.js
 /private/tmp/playlist-sync-webkit-bench app/web/app.js
 ```
 
 `RenderTests.js` checks that progress and duplicate snapshots preserve list
 nodes, that progress preserves focus, and that approvals, account status,
 dependency changes, run completion, and playlist status changes still render.
-The saved baseline fails on `progress preserves playlist DOM`.
-
-Recorded measurements and validation limits are in
-[the performance report](../../../.scratch/app-performance/RESULTS.md).

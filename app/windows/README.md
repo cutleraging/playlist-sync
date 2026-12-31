@@ -1,10 +1,6 @@
 # Windows build and verification
 
-The first Windows x64 tester ZIP was built and passed offline package checks on 2026-10-17 under Windows 11 ARM64 emulation. The ZIP-extracted GUI rendered successfully from a path containing spaces and a non-ASCII character. See [the validation report](../../.scratch/windows-desktop-app/validation-20261017.md) for evidence and remaining GUI/service QA. [MANUAL-SETUP.md](MANUAL-SETUP.md) retains the prerequisite setup instructions.
-
 The Windows implementation uses the existing HTML/CSS/JavaScript interface in a pywebview WebView2 window. The native Python host manages settings, folder selection, accounts, review decisions, and a separate worker. The worker reuses `app_playlist_runner.py`, source-aware content deduplication, metadata normalization, and the reviewed replacement modules. `desktop_sync.py` supplies orchestration without Bash, WSL, Git Bash, or a system Python on tester PCs. The macOS Swift host and its build command remain separate.
-
-**Current handoff status:** `build/windows/Playlist Sync Windows x64.zip` exists. Final directory and ZIP-extracted Windows offline probes passed; the native source suite ran 58 tests with three platform-specific skips. Actual WebView2 rendering, native Unicode folder selection, public YouTube download and safe stop were exercised. QA caught and fixed absolute output-path truncation. The rebuilt app then downloaded the fixture into a new empty Unicode destination at the correct path, and its repeat sync skipped the unchanged file with no duplicates or archive changes. See the validation report for the exact scope and remaining clean-PC, account/service and native Intel/AMD coverage. No publication or upload occurred.
 
 ## Build locally on Windows
 
@@ -41,9 +37,9 @@ The build verifies the output folder and a freshly extracted ZIP: x64 PE headers
 
 ## Windows runner option
 
-`.github/workflows/windows-build.yml` is a **manual** Windows Actions build. It runs only after an owner puts the code in a repository and explicitly dispatches it. It retains the tester ZIP as a workflow artifact for 14 days; it does not create a release. No code was pushed, workflow dispatched, service purchased, or artifact uploaded as part of this implementation. A local Windows machine or an already available Windows runner is sufficient; paid services are not required by the implementation.
+`.github/workflows/windows-build.yml` is a **manual** Windows Actions build. It runs on manual dispatch and retains a tester ZIP as a workflow artifact for 14 days. Review the redistribution steps in [THIRD-PARTY.md](THIRD-PARTY.md) first.
 
-PyInstaller does not cross-build Windows executables from macOS. This package was assembled inside the existing Parallels Windows 11 ARM64 VM, using verified standard CPython 3.13.16 x64 under emulation. WebView2 155.0.4283.60 and .NET Full Release 533509 were detected. The user approved process-only `RemoteSigned` for the existing PowerShell session; persistent policy scopes were unchanged. This is emulated x64 coverage, with native Intel/AMD testing still pending.
+Build on Windows. The [architecture guide](ARCHITECTURE.md) covers Windows 11 ARM64 with x64 emulation. See [manual setup](MANUAL-SETUP.md) for prerequisite checks.
 
 ## Tests and inspection
 
@@ -53,6 +49,7 @@ On either platform, with the existing Python media dependencies available:
 python3 -B -m unittest discover -s app/windows/tests -p 'test_*.py'
 python3 -B -m unittest discover -s code/spotify-playlist-support/tests -p 'test_*.py'
 node --check app/web/app.js
+node app/windows/tests/test-web-bridge.js
 ```
 
 The Windows build runs the first suite. The legacy suite includes POSIX shell fixtures and is maintained/run on Mac; it is not reported as Windows runtime coverage. The real DPAPI test runs only on Windows, and tests needing FFmpeg skip if it is unavailable.

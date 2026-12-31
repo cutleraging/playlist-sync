@@ -1,8 +1,6 @@
-# Approved setup in the existing Windows VM
+# Windows prerequisite setup
 
-Latest result, 2026-10-17: WebView2 155.0.4283.60 and .NET Full Release 533509 were verified. The installed Python 3.15 ARM64 was retained; approved official CPython 3.13.16 x64 was installed per-user after SHA-256 and Windows Authenticode checks, with installer exit code 0. It reports `win-amd64` and the standard GIL-enabled ABI. The Windows ZIP now passes directory/extracted-ZIP offline checks and renders its GUI under ARM64 emulation. See [validation](../../.scratch/windows-desktop-app/validation-20261017.md). The user-approved `RemoteSigned` change applies only to the current PowerShell process; persistent scopes remain unchanged. Earlier setup notes below are historical.
-
-The user approved official x64 Python, WebView2, and project-local build dependencies. Later inventory reports .NET Full Release `0x82405` (533509) in both registry views, meeting the requirement; no .NET installation is needed. Python and WebView2 keys were absent. Guest input automation remains unavailable, and prior ineffective guest input/Parallels CLI operations must not be repeated. No installer has been run by the agent.
+Use these steps only for missing prerequisites. Check the [build requirements](PREREQUISITES.md) first.
 
 ## Download and verify in Windows
 
@@ -47,6 +45,4 @@ foreach ($v in '64','32') { foreach ($h in 'HKLM','HKCU') { "$h / $v-bit"; reg.e
 
 Expected Python: 3.13.16, `win-amd64`, `freeThreaded=False`. At least one WebView2 `pv` must exceed `0.0.0.0`; absent alternate views may still print errors. These checks do not establish successful GUI rendering.
 
-## Build handoff
-
-The guest-visible project folder remains unknown. Open the actual `youtube-dl_sync` folder through Windows File Explorer, then open PowerShell there; do not guess a `\\Mac`/`\\psf` share. Confirm `Test-Path .\build-windows-app.ps1` returns True. Follow [README.md](README.md) for project-local venv installation, runtime staging and the build. Stop and report a script-policy block; no execution-policy bypass is authorized. No Windows ZIP or runtime test exists yet. The expected eventual artifact is `build/windows/Playlist Sync Windows x64.zip`, with extracted-ZIP checks and actual GUI testing reported separately.
+Follow the [Windows build steps](README.md) from the source directory.
